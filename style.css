@@ -1,0 +1,163 @@
+* -------------------------------------------------
+   Ancient Canyon Glider Expedition – Visual Theme
+   ------------------------------------------------- */
+
+/* Color palette – warm golden hour */
+:root {
+  --sunset-primary: #FFB84D;      /* golden sunbeams */
+  --sunset-secondary: #FF7F50;    /* amber highlights */
+  --sandstone: #D2691E;           /* red‑rock mesas */
+  --vines: #3B7A57;               /* deep green vines */
+  --glass-bg: rgba(255, 255, 255, 0.12);
+  --glass-border: rgba(255, 255, 255, 0.2);
+  --text-primary: #FFF5E1;
+  --overlay-bg: rgba(20, 20, 20, 0.78);
+}
+
+/* Global reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Body – atmospheric gradient */
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #FFB84D 0%, #D2691E 70%);
+  color: var(--text-primary);
+  overflow: hidden;
+  height: 100vh;
+}
+
+/* Canvas full‑screen */
+canvas,
+#gameCanvas,
+#scene {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  display: block;
+  z-index: 1;
+}
+
+/* Hidden utility */
+.hidden,
+#menu.hidden,
+#gameover.hidden,
+.overlay.hidden {
+  display: none !important;
+  pointer-events: none !important;
+}
+
+/* -------------------------------------------------
+   Overlays (Menu & Game Over)
+   ------------------------------------------------- */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: var(--overlay-bg);
+  backdrop-filter: blur(8px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  z-index: 10;
+  padding: 2rem;
+  color: var(--text-primary);
+}
+
+.overlay h1,
+.overlay h2 {
+  font-size: 2.8rem;
+  margin-bottom: 0.5rem;
+  text-shadow: 0 2px 6px rgba(0,0,0,0.6);
+}
+
+.overlay p {
+  font-size: 1.2rem;
+  margin: 1rem 0;
+}
+
+.overlay .controls {
+  list-style: none;
+  margin: 1rem 0;
+  text-align: left;
+  line-height: 1.6;
+}
+
+.overlay .controls li {
+  margin: 0.3rem 0;
+}
+
+.overlay button {
+  margin-top: 1.5rem;
+  padding: 0.8rem 1.6rem;
+  font-size: 1rem;
+  background: var(--sunset-primary);
+  border: none;
+  border-radius: 8px;
+  color: #2a1a00;
+  cursor: pointer;
+  transition: transform 0.2s, background 0.2s;
+}
+
+.overlay button:hover {
+  background: var(--sunset-secondary);
+  transform: translateY(-2px);
+}
+
+/* -------------------------------------------------
+   HUD – glassmorphic gauges
+   ------------------------------------------------- */
+#hud {
+  position: fixed;
+  top: 1rem;
+  left: 1rem;
+  right: 1rem;
+  display: flex;
+  justify-content: space-around;
+  z-index: 20;
+  pointer-events: none;
+}
+
+.gauge {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  padding: 0.4rem 0.8rem;
+  backdrop-filter: blur(6px);
+  font-size: 0.9rem;
+  color: var(--text-primary);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+/* -------------------------------------------------
+   Responsive tweaks
+   ------------------------------------------------- */
+@media (max-width: 600px) {
+  .overlay h1,
+  .overlay h2 {
+    font-size: 2rem;
+  }
+  .overlay button {
+    width: 80%;
+  }
+  #hud {
+    flex-direction: column;
+    align-items: flex-start;
+    top: auto;
+    bottom: 1rem;
+    left: 0.5rem;
+    right: 0.5rem;
+  }
+  .gauge {
+    margin-bottom: 0.4rem;
+    width: 100%;
+    text-align: center;
+  }
+}
